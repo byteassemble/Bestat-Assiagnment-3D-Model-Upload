@@ -24,7 +24,7 @@ Files live under `./storage/` and are served at `/files/*`.
 
 ## Tech Stack
 
-- **TypeScript 5** (node16 modules), **Node 20+**, **pnpm 9** workspaces.
+- **TypeScript**, **Node**, **pnpm 9** workspaces.
 - **API**: NestJS 10, Socket.IO, BullMQ, ioredis, Prisma 5, Multer.
 - **Worker**: BullMQ, ioredis, Prisma 5, three.js + custom GLB parser, binary STL writer. Thumbnails via CPU rasterizer (default, `pngjs`) or `puppeteer-core` + three.js `WebGLRenderer` (`THUMBNAIL_RENDERER=puppeteer`).
 - **Web**: Next.js 16 / React 19, TanStack Query v5, Tailwind v4, shadcn/ui (Radix), `lucide-react`, `next-themes`.

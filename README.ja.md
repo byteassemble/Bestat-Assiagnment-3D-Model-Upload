@@ -24,7 +24,7 @@ Next.js UI  ◀──REST + Socket.IO──▶  NestJS API ──Prisma──▶
 
 ## 技術スタック
 
-- **TypeScript 5** (node16 モジュール)、**Node 20+**、**pnpm 9** ワークスペース。
+- **TypeScript**、**Node**、**pnpm 9** ワークスペース。
 - **API**: NestJS 10、Socket.IO、BullMQ、ioredis、Prisma 5、Multer。
 - **Worker**: BullMQ、ioredis、Prisma 5、three.js + 自作 GLB パーサー、バイナリ STL ライター。サムネイルは CPU ラスタライザー (デフォルト、`pngjs`) または `puppeteer-core` + three.js `WebGLRenderer` (`THUMBNAIL_RENDERER=puppeteer`)。
 - **Web**: Next.js 16 / React 19、TanStack Query v5、Tailwind v4、shadcn/ui (Radix)、`lucide-react`、`next-themes`。
