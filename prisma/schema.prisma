@@ -1,0 +1,41 @@
+// Prisma schema for 3D model upload platform
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // Optional: when DATABASE_URL is a connection-pooler URL (e.g. Neon pooler),
+  // set DIRECT_URL to the non-pooled URL so `prisma migrate` can run DDL.
+  directUrl = env("DIRECT_URL")
+}
+
+model Model {
+  id               String   @id @default(uuid())
+  name             String
+  originalFilename String
+  fileUri          String
+  sizeBytes        Int
+  mimeType         String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  jobs             Job[]
+}
+
+model Job {
+  id         String    @id @default(uuid())
+  modelId    String
+  model      Model     @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  type       String
+  status     String    @default("queued")
+  outputUri  String?
+  error      String?
+  attempts   Int       @default(0)
+  startedAt  DateTime?
+  finishedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([modelId, type])
+}

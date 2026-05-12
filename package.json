@@ -1,0 +1,27 @@
+{
+  "name": "3d-model-upload",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev:api": "pnpm --filter @app/api start:dev",
+    "dev:worker": "pnpm --filter @app/worker dev",
+    "dev:web": "pnpm --filter @app/web dev",
+    "dev": "pnpm -r --parallel --filter \"./apps/*\" run dev",
+    "test": "pnpm -r test",
+    "prisma:generate": "prisma generate --schema=./prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=./prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "prettier": "^3.2.5",
+    "prisma": "^5.13.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.13.0"
+  }
+}
